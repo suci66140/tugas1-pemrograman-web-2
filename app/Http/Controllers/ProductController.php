@@ -77,7 +77,8 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $validated = $request->validate([
+        $validated = $request->validate(
+            [
             'name' => 'required',
             'code' => 'required|string|unique:products,code,' . $product->id,
             'price' => 'required|numeric',
@@ -93,7 +94,8 @@ class ProductController extends Controller
             'stock.required' => 'Stok wajib diinput',
             'stock.integer' => 'Stok wajib berupa angka bulat',
             'category.required' => 'Kategori wajib diinput',
-        ]);
+        ]
+        );
 
         $product->update($validated);
         return to_route('products.index')->withSuccess('Data berhasil diubah');
