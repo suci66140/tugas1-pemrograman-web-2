@@ -61,5 +61,10 @@ class PurchaseOrderController extends Controller
         $purchaseOrder->delete();
         return redirect()->route('purchase-orders.index')->with('success', 'Data berhasil dihapus');
     }
+    public function show(PurchaseOrder $purchaseOrder)
+    {
+        $purchaseOrder->load('supplier');
+        return view('purchase_orders.show', compact('purchaseOrder'));
+    }
 
 }
