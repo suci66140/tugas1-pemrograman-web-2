@@ -32,6 +32,12 @@ class SupplierController extends Controller
         return redirect()->route('suppliers.index')->with('success', 'Data Supplier berhasil ditambahkan');
     }
 
+    public function show(Supplier $supplier)
+    {
+        $supplier->load('purchaseOrders');
+        return view('suppliers.show', compact('supplier'));
+    }
+
     public function edit(Supplier $supplier)
     {
         return view('suppliers.edit', compact('supplier'));
@@ -49,5 +55,11 @@ class SupplierController extends Controller
 
         $supplier->update($validated);
         return redirect()->route('suppliers.index')->with('success', 'Data berhasil diubah');
+    }
+
+    public function destroy(Supplier $supplier)
+    {
+        $supplier->delete();
+        return redirect()->route('suppliers.index')->with('success', 'Data berhasil dihapus');
     }
 }
