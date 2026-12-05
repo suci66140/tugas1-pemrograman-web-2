@@ -56,5 +56,10 @@ class PurchaseOrderController extends Controller
         $purchaseOrder->update($validated);
         return redirect()->route('purchase-orders.index')->with('success', 'Purchase Order berhasil diubah');
     }
+    public function destroy(PurchaseOrder $purchaseOrder)
+    {
+        $purchaseOrder->delete();
+        return redirect()->route('purchase-orders.index')->with('success', 'Data berhasil dihapus');
+    }
 
 }
