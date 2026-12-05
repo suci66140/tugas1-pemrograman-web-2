@@ -33,5 +33,28 @@ class PurchaseOrderController extends Controller
 
         PurchaseOrder::create($validated);
         return redirect()->route('purchase-orders.index')->with('success', 'Purchase Order berhasil ditambahkan');
+
+        }
+        public function edit(PurchaseOrder $purchaseOrder)
+    {
+        $suppliers = Supplier::all();
+        return view('purchase_orders.edit', compact('purchaseOrder', 'suppliers'));
     }
+
+    public function update(Request $request, PurchaseOrder $purchaseOrder)
+    {
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'po_number' => 'required|unique:purchase_orders,po_number,' . $purchaseOrder->id,
+            'order_date' => 'required|date',
+            'item_name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:1',
+            'total_amount' => 'required|numeric|min:0',
+            'status' => 'required|in:Pending,Approved,Completed',
+        ]);
+
+        $purchaseOrder->update($validated);
+        return redirect()->route('purchase-orders.index')->with('success', 'Purchase Order berhasil diubah');
+    }
+
 }
